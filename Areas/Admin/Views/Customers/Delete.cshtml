@@ -1,0 +1,58 @@
+﻿@model _24dh113630_LTW.Models.Customer
+
+@{
+    ViewBag.Title = "Delete";
+    // 1. Đổi sang _AdminLayout
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@* 2. Thêm tiêu đề Tiếng Việt *@
+<h2 class="bg-success" style="padding: 10px;">XÓA KHÁCH HÀNG</h2>
+
+@* 3. Thêm câu cảnh báo *@
+<h4 class="alert-danger">Bạn thực sự muốn xóa tài khoản này à?</h4>
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        @* 4. Sửa nhãn Tiếng Việt *@
+        <dt>
+            Họ và tên
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CustomerName)
+        </dd>
+
+        <dt>
+            Số điện thoại
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CustomerPhone)
+        </dd>
+
+        <dt>
+            Email
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CustomerEmail)
+        </dd>
+
+        <dt>
+            Địa chỉ
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CustomerAddress)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class"form-actions no-color">
+            @* 5. Sửa nút bấm *@
+            <input type="submit" value="Xóa" class="btn btn-danger" /> |
+            @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-default" })
+        </div>
+    }
+</div>

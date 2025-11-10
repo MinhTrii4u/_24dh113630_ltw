@@ -1,0 +1,51 @@
+﻿@model IEnumerable<_24dh113630_LTW.Models.ViewModel.CategoryStatisticVM>
+
+@{
+    ViewBag.Title = "Admin Home";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="bg-success" style="padding: 10px;">THỐNG KÊ HÀNG HÓA TỪNG LOẠI</h2>
+
+<table class="table table-bordered table-hover">
+    <tr class="bg-success">
+        <th>
+            LOẠI HÀNG
+        </th>
+        <th>
+            SỐ LƯỢNG
+        </th>
+        <th>
+            GIÁ CAO NHẤT
+        </th>
+        <th>
+            GIÁ THẤP NHẤT
+        </th>
+        <th>
+            GIÁ TRUNG BÌNH
+        </th>
+    </tr>
+
+    @* Vòng lặp để hiển thị dữ liệu thống kê *@
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CategoryName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProductCount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaxPrice)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MinPrice)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AvgPrice)
+            </td>
+        </tr>
+    }
+
+</table>

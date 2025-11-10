@@ -1,0 +1,65 @@
+﻿@model IEnumerable<_24dh113630_LTW.Models.Customer>
+
+@{
+    ViewBag.Title = "Index";
+    // 1. Đổi sang _AdminLayout
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@* 2. Thêm tiêu đề Tiếng Việt *@
+<h2 class="bg-success" style="padding: 10px;">QUẢN LÝ KHÁCH HÀNG</h2>
+
+<p>
+    @* 3. Sửa nút Thêm mới *@
+    @Html.ActionLink("Thêm mới", "Create", null, new { @class = "btn btn-primary" })
+</p>
+<table class="table table-bordered table-hover">
+    <tr class="bg-success">
+        @* 4. Sửa các tiêu đề cột *@
+        <th>
+            Họ và tên
+        </th>
+        <th>
+            Số điện thoại
+        </th>
+        <th>
+            Email
+        </th>
+        <th>
+            Địa chỉ
+        </th>
+        <th>
+            Vai trò
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CustomerName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CustomerPhone)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CustomerEmail)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CustomerAddress)
+            </td>
+            <td>
+                @* 5. Hiển thị Vai trò, không hiển thị Mật khẩu *@
+                @Html.DisplayFor(modelItem => item.User.UserRole)
+            </td>
+            <td>
+                @* 6. Sửa các nút hành động *@
+                @Html.ActionLink("Sửa", "Edit", new { id = item.CustomerID }, new { @class = "btn btn-primary btn-sm" }) |
+                @Html.ActionLink("Chi tiết", "Details", new { id = item.CustomerID }, new { @class = "btn btn-primary btn-sm" }) |
+                @Html.ActionLink("Xóa", "Delete", new { id = item.CustomerID }, new { @class = "btn btn-danger btn-sm" })
+            </td>
+        </tr>
+    }
+
+</table>

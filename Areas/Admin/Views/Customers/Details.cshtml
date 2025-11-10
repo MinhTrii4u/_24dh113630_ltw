@@ -1,0 +1,111 @@
+﻿@model _24dh113630_LTW.Models.Customer
+
+@{
+    ViewBag.Title = "Details";
+    // 1. Đổi sang _AdminLayout
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@* 2. Thêm tiêu đề *@
+<h2 class="bg-success" style="padding: 10px;">CHI TIẾT KHÁCH HÀNG</h2>
+
+<div>
+    <h4>Thông tin tài khoản</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        @* 3. Sửa lại các trường hiển thị *@
+        <dt>
+            Tên khách hàng
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CustomerName)
+        </dd>
+
+        <dt>
+            Số điện thoại
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CustomerPhone)
+        </dd>
+
+        <dt>
+            Email
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CustomerEmail)
+        </dd>
+
+        <dt>
+            Địa chỉ
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CustomerAddress)
+        </dd>
+
+        <dt>
+            Username
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.User.Username)
+        </dd>
+
+        <dt>
+            Vai trò
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.User.UserRole)
+        </dd>
+
+    </dl>
+</div>
+
+@* 4. THÊM MỚI: Bảng hiển thị danh sách đơn hàng *@
+<hr />
+<h3>DANH SÁCH ĐƠN HÀNG CỦA KHÁCH HÀNG NÀY</h3>
+<table class="table table-bordered">
+    <tr class="bg-info">
+        <th>
+            Mã Đơn Hàng
+        </th>
+        <th>
+            Ngày Đặt
+        </th>
+        <th>
+            Tổng Tiền
+        </th>
+        <th>
+            Trạng thái Thanh toán
+        </th>
+        <th>
+            Địa chỉ giao
+        </th>
+    </tr>
+
+    @* Vòng lặp này hoạt động vì ta đã Include(c => c.Orders) trong Controller *@
+    @foreach (var order in Model.Orders)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => order.OrderID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => order.OrderDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => order.TotalAmount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => order.PaymentStatus)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => order.AddressDelivery)
+            </td>
+        </tr>
+    }
+
+</table>
+<p>
+    @* 5. Sửa các nút hành động *@
+    @Html.ActionLink("Sửa", "Edit", new { id = Model.CustomerID }, new { @class = "btn btn-primary" }) |
+    @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-default" })
+</p>

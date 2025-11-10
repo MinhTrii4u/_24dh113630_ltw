@@ -1,0 +1,47 @@
+﻿@model _24dh113630_LTW.Models.Product
+
+@* Phần 1: Ô chọn Danh mục (Category) *@
+<div class="form-group">
+    @Html.LabelFor(model => model.CategoryID, "Danh mục", htmlAttributes: new { @class = "control-label col-md-2" })
+    <div class="col-md-10">
+        @Html.DropDownList("CategoryID", null, htmlAttributes: new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.CategoryID, "", new { @class = "text-danger" })
+    </div>
+</div>
+
+@* Phần 2: Ô nhập Tên sản phẩm *@
+<div class="form-group">
+    @Html.LabelFor(model => model.ProductName, "Tên sản phẩm", htmlAttributes: new { @class = "control-label col-md-2" })
+    <div class="col-md-10">
+        @Html.EditorFor(model => model.ProductName, new { htmlAttributes = new { @class = "form-control" } })
+        @Html.ValidationMessageFor(model => model.ProductName, "", new { @class = "text-danger" })
+    </div>
+</div>
+
+@* Phần 3: Ô nhập Mô tả *@
+<div class="form-group">
+    @Html.LabelFor(model => model.ProductDescription, "Mô tả", htmlAttributes: new { @class = "control-label col-md-2" })
+    <div class="col-md-10">
+        @Html.EditorFor(model => model.ProductDescription, new { htmlAttributes = new { @class = "form-control" } })
+        @Html.ValidationMessageFor(model => model.ProductDescription, "", new { @class = "text-danger" })
+    </div>
+</div>
+
+@* Phần 4: Ô nhập Giá *@
+<div class="form-group">
+    @Html.LabelFor(model => model.ProductPrice, "Đơn giá", htmlAttributes: new { @class = "control-label col-md-2" })
+    <div class="col-md-10">
+        @Html.EditorFor(model => model.ProductPrice, new { htmlAttributes = new { @class = "form-control" } })
+        @Html.ValidationMessageFor(model => model.ProductPrice, "", new { @class = "text-danger" })
+    </div>
+</div>
+
+[cite_start]@* Phần 5: Ô Upload Hình ảnh (Đã sửa theo slide) [cite: 294-295] *@
+<div class="form-group">
+    <label class="control-label col-md-2" for="UploadImg">Hình ảnh</label>
+    <div class="col-md-10">
+        @* Dùng TextBoxFor cho UploadImg và đổi type="file" *@
+        @Html.TextBoxFor(model => model.UploadImg, new { @type = "file", @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.UploadImg, "", new { @class = "text-danger" })
+    </div>
+</div>

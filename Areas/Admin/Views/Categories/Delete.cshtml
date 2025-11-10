@@ -1,0 +1,39 @@
+﻿@model _24dh113630_LTW.Models.Category
+
+@{
+    ViewBag.Title = "Delete";
+    // 1. Đã đổi sang _AdminLayout
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@* 2. Đã đổi tiêu đề và thêm class bg-success *@
+<h2 class="bg-success" style="padding: 10px;">XÓA DANH MỤC</h2>
+
+@* 3. Đã đổi câu cảnh báo và thêm class alert-danger *@
+<h4 class="alert-danger">Bạn thực sự muốn xóa danh mục này à?</h4>
+
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        @* 4. Đã đổi nhãn sang Tiếng Việt *@
+        <dt>
+            Tên danh mục
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CategoryName)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class"form-actions no-color">
+            @* 5. Đã đổi tên nút và thêm class *@
+            <input type="submit" value="Xóa" class="btn btn-primary" /> |
+            @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-default" })
+        </div>
+    }
+</div>

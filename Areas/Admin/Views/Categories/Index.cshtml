@@ -1,0 +1,39 @@
+﻿@model IEnumerable<_24dh113630_LTW.Models.Category>
+
+@{
+    ViewBag.Title = "Index";
+    // Sử dụng _AdminLayout thay vì null
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@* 1. Tiêu đề đã được đổi và thêm class bg-success *@
+<h2 class="bg-success" style="padding: 10px;">DANH SÁCH DANH MỤC</h2>
+
+<p>
+    @* 2. Nút "Create New" đã được đổi tên và thêm class button *@
+    @Html.ActionLink("Thêm mới", "Create", null, new { @class = "btn btn-primary" })
+</p>
+<table class="table table-bordered table-hover">
+    <tr>
+        @* 3. Tiêu đề cột đã được đổi tên và thêm class *@
+        <th class="bg-success col-md-8">
+            TÊN DANH MỤC
+        </th>
+        <th class="bg-success col-md-4"></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CategoryName)
+            </td>
+            <td>
+                @* 4. Các nút action đã được đổi tên, bỏ Details và thêm class button *@
+                @Html.ActionLink("Sửa", "Edit", new { id = item.CategoryID }, new { @class = "btn btn-primary btn-sm" })
+                @Html.ActionLink("Xóa", "Delete", new { id = item.CategoryID }, new { @class = "btn btn-danger btn-sm" })
+            </td>
+        </tr>
+    }
+
+</table>

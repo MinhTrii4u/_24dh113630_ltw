@@ -1,0 +1,29 @@
+﻿@model _24dh113630_LTW.Models.Category
+
+@{
+    ViewBag.Title = "Edit";
+    // 1. Đã đổi sang _AdminLayout
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@* 2. Đã đổi tiêu đề và thêm class bg-success *@
+<h2 class="bg-success" style="padding: 10px;">CẬP NHẬT DANH MỤC</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(model => model.CategoryID) @* 3. Giữ lại dòng này, nó rất quan trọng *@
+
+        @* 4. Chỉ cần gọi Partial View, vì nút bấm đã ở trong file partial *@
+        @Html.Partial("PVCreateEditCategory", Model)
+
+    </div>
+}
+
+@* 5. Link "Back to List" cũng đã được chuyển vào file partial *@
+<div>
+    @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-default" })
+</div>

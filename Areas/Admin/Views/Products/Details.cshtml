@@ -1,0 +1,25 @@
+﻿@model _24dh113630_LTW.Models.Product
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="bg-success" style="padding: 10px;">CHI TIẾT SẢN PHẨM</h2>
+
+<div>
+    <hr />
+
+    @* Gọi Partial View để hiển thị thông tin *@
+    @Html.Partial("PVProductInfo", Model)
+
+</div>
+<p style="margin-top: 15px;">
+    @* Các nút bấm hành động *@
+    <div class="form-group">
+        <div class="col-md-offset-3 col-md-9">
+            @Html.ActionLink("Sửa", "Edit", new { id = Model.ProductID }, new { @class = "btn btn-primary" }) |
+            @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-default" })
+        </div>
+    </div>
+</p>

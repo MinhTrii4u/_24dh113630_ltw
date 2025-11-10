@@ -1,0 +1,10 @@
+﻿@* Thêm dòng @model này ở đầu file *@
+@model _24dh113630_LTW.Models.Category
+
+<div class="form-group">
+    @Html.LabelFor(model => model.CategoryName, htmlAttributes: new { @class = "control-label col-md-2" })
+    <div class="col-md-10">
+        @Html.EditorFor(model => model.CategoryName, new { htmlAttributes = new { @class = "form-control" } })
+        @Html.ValidationMessageFor(model => model.CategoryName, "", new { @class = "text-danger" })
+    </div>
+</div>
